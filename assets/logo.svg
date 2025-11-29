@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1">
+      <stop offset="0" stop-color="#00e6ff"/>
+      <stop offset="1" stop-color="#7a00ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="18" fill="#071022"/>
+  <g transform="translate(30,30)" stroke="url(#lg)" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M10 40 L50 10 L90 40 L50 90 Z" />
+    <circle cx="50" cy="50" r="6" fill="#00e6ff" stroke="none"/>
+  </g>
+  <text x="110" y="160" font-family="Inter, Arial" font-size="22" fill="#cfeefc">Techno Star</text>
+</svg>

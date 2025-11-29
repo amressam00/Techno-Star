@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-key="projects_page_title">المشاريع - Techno Star</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dark-bg">
+
+  <!-- Language Switcher في النص دايماً -->
+  <div class="language-switcher-fixed">
+    <button class="lang-btn active" data-lang="ar">العربية</button>
+    <button class="lang-btn" data-lang="en">English</button>
+  </div>
+
+  <div id="particles-js"></div>
+
+  <!-- Header ثابت -->
+  <header class="fixed-header">
+    <div class="container">
+      <img src="assets/img/logo1.jpg" alt="Techno Star Logo" class="logo"/>
+      <nav>
+        <a href="index.html" data-key="home">الرئيسية</a>
+        <a href="projects.html" data-key="projects">المشاريع</a>
+        <a href="courses.html" data-key="courses">الكورسات</a>
+        <a href="contact.html" data-key="contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section للمشاريع -->
+  <section class="projects-hero" style="padding-top: 160px; text-align: center;">
+    <h1 data-key="projects_hero_title" style="font-size: 4.5rem; background: linear-gradient(45deg, cyan, #ff00aa);-webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">
+      +200 مشروع عملي جاهز
+    </h1>
+    <p data-key="projects_hero_sub" style="font-size: 1.6rem; color: #00ffff; margin-bottom: 40px;">
+      كود + دائرة كاملة + شرح فيديو + ملفات تحميل
+    </p>
+  </section>
+
+  <!-- فلتر المشاريع -->
+<div class="projects-filter container" style="text-align: center; margin: 40px 0;">
+  <button class="filter-btn active" data-filter="all" data-key="filter_all">الكل</button>
+  <button class="filter-btn" data-filter="arduino" data-key="filter_arduino">أردوينو</button>
+  <button class="filter-btn" data-filter="python" data-key="filter_python">بايثون</button>
+  <button class="filter-btn" data-filter="embedded" data-key="filter_embedded">C / C++</button>
+</div>
+
+  <!-- شبكة المشاريع -->
+  <section class="projects-grid container">
+    <!-- مثال مشروع (كرر الكارت ده قد ما تحب) -->
+    <div class="project-card" data-category="arduino">
+      <div class="project-img">
+        <img src="https://i.imgur.com/8Qz2K1P.jpeg" alt="مشروع">
+        <div class="overlay">
+          <a href="#" class="btn-glow small">عرض المشروع</a>
+          <a href="#" class="btn-glow small">تحميل الملفات</a>
+        </div>
+      </div>
+      <h3>نظام إنذار بالبصمة + كاميرا</h3>
+      <div class="tags"><span>Arduino</span><span>ESP32-CAM</span></div>
+    </div>
+
+    <div class="project-card" data-category="python">
+      <div class="project-img">
+        <img src="https://i.imgur.com/X5v2jZk.jpeg" alt="مشروع">
+        <div class="overlay">
+          <a href="#" class="btn-glow small">عرض المشروع</a>
+          <a href="#" class="btn-glow small">تحميل الكود</a>
+        </div>
+      </div>
+      <h3>بوت تليجرام ذكي بالذكاء الاصطناعي</h3>
+      <div class="tags"><span>Python</span><span>AI</span></div>
+    </div>
+
+    <div class="project-card" data-category="embedded">
+      <div class="project-img">
+        <img src="https://i.imgur.com/3d8K9Lm.jpeg" alt="مشروع">
+        <div class="overlay">
+          <a href="#" class="btn-glow small">عرض المشروع</a>
+        </div>
+      </div>
+      <h3>روبوت يتحكم فيه الموبايل عبر البلوتوث</h3>
+      <div class="tags"><span>STM32</span><span>FreeRTOS</span></div>
+    </div>
+    <!-- انسخ الكارت ده وغيّر الصور والنصوص قد ما تحب -->
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- فلتر المشاريع بالجافا سكريبت -->
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.project-card').forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
